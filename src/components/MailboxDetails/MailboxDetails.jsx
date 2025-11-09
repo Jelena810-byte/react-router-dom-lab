@@ -10,6 +10,11 @@ export default function MailboxDetails({ mailboxes, letters }) {
   const selectedLetters = letters.filter(
     (letter) => letter.mailboxId === Number(mailboxId)
   );
+  
+  //console.log("All letters:", letters);
+  //console.log("Mailbox ID from URL:", mailboxId);
+  //console.log("Selected letters:", selectedLetters);
+
 
   if (!selectedBox) {
     return (
@@ -44,3 +49,5 @@ export default function MailboxDetails({ mailboxes, letters }) {
     </main>
   );
 }
+
+

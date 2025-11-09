@@ -5,6 +5,11 @@ export default function LetterForm({ addLetter, mailboxes }) {
   const [mailboxId, setMailboxId] = useState("");
   const [recipient, setRecipient] = useState("");
   const [message, setMessage] = useState("");
+  
+
+  
+
+  
   const navigate = useNavigate();
 
   function handleSubmit(e) {
