@@ -2,21 +2,11 @@ import { useParams, Link } from "react-router-dom";
 
 export default function MailboxDetails({ mailboxes, letters }) {
   const { mailboxId } = useParams();
+  const mailbox = mailboxes.find((m) => m._id === mailboxId);
 
-  const selectedBox = mailboxes.find(
-    (mailbox) => mailbox._id === Number(mailboxId)
-  );
+  const mailboxLetters = letters.filter((l) => l.mailboxId === mailboxId);
 
-  const selectedLetters = letters.filter(
-    (letter) => letter.mailboxId === Number(mailboxId)
-  );
-  
-  //console.log("All letters:", letters);
-  //console.log("Mailbox ID from URL:", mailboxId);
-  //console.log("Selected letters:", selectedLetters);
-
-
-  if (!selectedBox) {
+  if (!mailbox) {
     return (
       <main>
         <h2>Mailbox Not Found!</h2>
@@ -27,17 +17,17 @@ export default function MailboxDetails({ mailboxes, letters }) {
 
   return (
     <main>
-      <h2>Mailbox #{selectedBox._id}</h2>
-      <p><strong>Owner:</strong> {selectedBox.boxOwner}</p>
-      <p><strong>Size:</strong> {selectedBox.boxSize}</p>
+      <h2>Mailbox #{mailbox._id}</h2>
+      <p><strong>Owner:</strong> {mailbox.boxOwner}</p>
+      <p><strong>Size:</strong> {mailbox.boxSize}</p>
 
       <h3>Letters</h3>
-      {selectedLetters.length === 0 ? (
+      {mailboxLetters.length === 0 ? (
         <p>No letters yet.</p>
       ) : (
-        <ul className="letters">
-          {selectedLetters.map((letter, idx) => (
-            <li key={idx}>
+        <ul>
+          {mailboxLetters.map((letter) => (
+            <li key={letter._id}>
               <p><strong>To:</strong> {letter.recipient}</p>
               <p>{letter.message}</p>
             </li>
@@ -45,9 +35,9 @@ export default function MailboxDetails({ mailboxes, letters }) {
         </ul>
       )}
 
-      <Link to="/new-letter">✉️ Send a new letter</Link>
+      <Link to={`/new-letter?mailboxId=${mailbox._id}`}>✉️ Send a new letter</Link>
+      <br />
+      <Link to="/mailboxes">⬅️ Back to Mailboxes</Link>
     </main>
   );
 }
-
-
